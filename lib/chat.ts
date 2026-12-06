@@ -81,16 +81,16 @@ const answerRules: AnswerRule[] = [
         .join("\n"),
   },
   {
-    keywords: ["介绍", "工作室", "你是谁", "about"],
-    answer: (c) => `${c.name}，${c.form}。${c.intro}`,
-  },
-  {
     keywords: ["联系", "邮箱", "email", "邮件"],
     answer: (c) => `邮箱 ${c.email}，站点 ${c.site}。`,
   },
   {
-    keywords: ["文章", "博客", "文", "post"],
+    keywords: ["文章", "博客", "post"],
     answer: (c) => c.posts.map((p) => `${p.date} ${p.title}`).join("\n"),
+  },
+  {
+    keywords: ["介绍", "工作室", "你是谁", "about"],
+    answer: (c) => `${c.name}，${c.form}。${c.intro}`,
   },
 ];
 

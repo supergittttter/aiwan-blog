@@ -51,6 +51,15 @@ test("answers an intro question with the company form", () => {
   assert.ok(answerText("介绍一下工作室").includes("一人"));
 });
 
+test("a project question that also says 介绍 still names the project", () => {
+  assert.ok(answerText("介绍一下项目").includes("本地优先 AI 会议笔记"));
+});
+
+test("a question with 文 but not 文章 is not treated as a post question", () => {
+  const text = answerText("你们用中文回复吗");
+  assert.equal(text.includes("先做一款买断的本地会议笔记"), false);
+});
+
 test("answers a contact question with the email", () => {
   assert.ok(answerText("怎么联系你们").includes("hello@aiwan.games"));
 });
